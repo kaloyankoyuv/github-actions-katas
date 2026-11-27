@@ -91,5 +91,7 @@ jobs:
     steps:
     - name: clone repo
       uses: actions/checkout@v4
-    - name: trivy
-      uses: aquasecurity/trivy-action@v0.36.0
+    - name: install trivy
+      run: curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin v0.76.2
+    - name: run trivy
+      run: trivy fs --scanners vuln,secret,misconfig .
