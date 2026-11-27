@@ -73,3 +73,16 @@ jobs:
         path: .
     - name: Execute performance test
       run: bash ci/performance-test.sh
+  Snyk:
+    runs-on: ubuntu-latest
+    needs: Build
+    steps:
+    - name: Download code
+      uses: actions/download-artifact@v4
+      with:
+        name: code
+        path: ./app
+    - name: Execute snyk
+      run: snyk/actions/gradle@master
+      env:
+          SNYK_TOKEN: ${{ secrets.SNYK }}
