@@ -78,5 +78,11 @@ jobs:
     steps:
     - name: Clone down repository
       uses: actions/checkout@v4
-    - name: Execute snyk
-      run: bash ci/snyk.sh
+    - name: Download binary
+      run: curl --compressed https://downloads.snyk.io/cli/stable/snyk-linux -o snyk
+    - name: Make executable
+      run: chmod +x ./snyk
+    - name: authenticate
+      run: ./snyk auth ${{ secrets.SNYK }}
+    - name: check
+      run: ./snyk test --all-project
