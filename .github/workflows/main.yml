@@ -79,6 +79,6 @@ jobs:
     - name: Clone down repository
       uses: actions/checkout@v4
     - name: Execute snyk
-      run: snyk/actions/gradle@master
+      run: snyk/actions/gradle-9-jdk24@master
       env:
           SNYK_TOKEN: ${{ secrets.SNYK }}
