@@ -85,4 +85,4 @@ jobs:
     - name: authenticate
       run: ./snyk auth ${{ secrets.SNYK }}
     - name: check
-      run: ./snyk test --all-project
+      run: ./snyk test --all-projects
